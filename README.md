@@ -50,14 +50,13 @@ paper3_twin_fuzzing/
     attribution.py    # 四类修复、反事实重放、直接读出与症状基线
     experiments.py    # E1--E12 全量实验（支持 --topo/--out 并行拆分）
     eval_protocol.py  # 统一单条触发 + 已验证激发评估（5 搜索种子，支持 --topo）
-    plotting.py       # 中英双语图（set_lang("zh")）
+    plotting.py       # 绘图（set_lang("zh")）
   scripts/
     run_experiments.py  # 全量实验入口
     merge_split.py      # 合并按拓扑并行运行的结果 CSV
     merge_protocol.py   # 合并统一协议 CSV 并计算配对比较与敏感性分析
     paired_stats.py     # 九项配对比较（含 Holm 校正置换 P），输出 e2_protocol_pairs.csv
     summarize.py        # 汇总所有引用的统计量（Wilson CI、cluster bootstrap、Holm、McNemar、AUROC、Spearman）
-    make_tables.py      # 由 CSV 生成论文表格
   data/               # 18 个 GraphML 拓扑（使用其中 6 个）
   results/tables/     # e1_calibration ... e12_seeds 与 e2_protocol*.csv
   results/summary.txt / results/protocol_full.txt # 统计量汇总
@@ -85,8 +84,6 @@ python scripts/paired_stats.py
 python scripts/make_tables.py > results/paper_tables.txt
 python src/plotting.py
 ```
-
-`../papers/paper3_twin_fuzzing.md` 与 `paper3_twin_fuzzing_zh.md` 为双语稿件（含图 `figures_p3/`、`figures_p3_zh/`），由 `../papers/build_docx.py` 生成带 Word 原生公式的 `.docx`。
 
 ## 4. 依赖与使用条件
 
